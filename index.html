@@ -22,7 +22,7 @@
       overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
       color: #ffffff;
-      /* Fondo oscuro degradado estilo DAKboard (puedes cambiarlo por una foto con url('fondo.jpg')) */
+      /* Fondo oscuro degradado estilo DAKboard */
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f2027 100%);
       background-size: cover;
       background-position: center;
@@ -32,19 +32,19 @@
       display: table;
       width: 100%;
       height: 100%;
-      padding: 18px;
+      padding: 16px;
     }
 
     .col-left {
       display: table-cell;
-      width: 36%;
+      width: 38%;
       vertical-align: top;
       padding-right: 14px;
     }
 
     .col-right {
       display: table-cell;
-      width: 64%;
+      width: 62%;
       vertical-align: top;
     }
 
@@ -52,13 +52,13 @@
       background: rgba(15, 23, 42, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
     /* Reloj y Fecha */
     .clock-time {
-      font-size: 64px;
+      font-size: 62px;
       font-weight: 300;
       letter-spacing: -2px;
       line-height: 1;
@@ -67,31 +67,8 @@
     .clock-date {
       font-size: 18px;
       color: #cbd5e1;
-      margin-top: 8px;
-      text-transform: capitalize;
-    }
-
-    /* El Tiempo */
-    .weather-row {
-      display: table;
-      width: 100%;
       margin-top: 6px;
-    }
-
-    .weather-temp {
-      display: table-cell;
-      font-size: 46px;
-      font-weight: 400;
-      vertical-align: middle;
-    }
-
-    .weather-info {
-      display: table-cell;
-      text-align: right;
-      vertical-align: middle;
-      font-size: 15px;
-      color: #cbd5e1;
-      line-height: 1.4;
+      text-transform: capitalize;
     }
 
     .section-title {
@@ -103,10 +80,23 @@
       font-weight: 600;
     }
 
+    /* Widget del Tiempo (Meteoblue) */
+    .weather-card {
+      padding: 10px;
+    }
+
+    .weather-frame {
+      width: 100%;
+      height: 195px;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
     /* Notas / Lista rápida */
     .notes-area {
       width: 100%;
-      height: 170px;
+      height: 150px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 8px;
@@ -134,7 +124,7 @@
 
     /* Calendario */
     .calendar-card {
-      height: calc(100vh - 36px);
+      height: calc(100vh - 32px);
       margin-bottom: 0;
       padding: 12px;
     }
@@ -158,15 +148,15 @@
         <div id="date" class="clock-date">Cargando fecha...</div>
       </div>
 
-      <div class="card">
-        <div class="section-title">El Tiempo · Zaragoza</div>
-        <div class="weather-row">
-          <div id="w-temp" class="weather-temp">--°</div>
-          <div class="weather-info">
-            <div id="w-desc">Cargando...</div>
-            <div id="w-minmax">Máx --° / Mín --°</div>
-          </div>
-        </div>
+      <div class="card weather-card">
+        <div class="section-title" style="padding-left: 4px;">El Tiempo · Zaragoza</div>
+        <iframe
+          class="weather-frame"
+          src="https://www.meteoblue.com/es/tiempo/widget/daily/zaragoza_espa%c3%b1a_3104324?geoloc=fixed&days=4&tempunit=CELSIUS&windunit=KILOMETER_PER_HOUR&precipunit=MILLIMETER&coloured=monochrome&pictoicon=1&maxtemperature=1&mintemperature=1&windspeed=0&windgust=0&winddirection=0&uv=0&humidity=0&precipitation=1&precipitationprobability=1&spot=0&pressure=0&layout=light"
+          frameborder="0"
+          scrolling="no"
+          allowtransparency="true">
+        </iframe>
       </div>
 
       <div class="card">
@@ -182,14 +172,16 @@
         <div class="section-title">Agenda Familiar</div>
         <iframe
           class="calendar-frame"
-          src="https://calendar.google.com/calendar/embed?showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0&mode=AGENDA&wkst=2&bgcolor=%23FFFFFF&src=jjpradasr%40gmail.com&ctz=Europe%2FMadrid">
+          src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FMadrid&showPrint=0&mode=WEEK&showCalendars=0&showTz=0&showTitle=0&src=YWd1ZG9wcmFkYXNAZ21haWwuY29t&src=ZmFtaWx5MDE4NzcxMDI0MjUzNjg0ODUzOTdAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&src=ZW4uc3BhaW4jaG9saWRheUBncm91cC52LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23039be5&color=%23ad1457&color=%230b8043"
+          frameborder="0"
+          scrolling="no">
         </iframe>
       </div>
     </div>
   </div>
 
   <script>
-    // 1. Reloj y fecha en tiempo real
+    // 1. Reloj y fecha en tiempo real (compatible con iOS 12)
     function updateClock() {
       var now = new Date();
       var hours = now.getHours();
@@ -204,40 +196,7 @@
       document.getElementById("date").innerHTML = dateStr;
     }
 
-    // 2. El tiempo (Open-Meteo, gratis y sin clave API) - Coordenadas de Zaragoza
-    function fetchWeather() {
-      var xhr = new XMLHttpRequest();
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=41.6488&longitude=-0.8891&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid";
-      xhr.open("GET", url, true);
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) {
-          try {
-            var data = JSON.parse(xhr.responseText);
-            var temp = Math.round(data.current_weather.temperature);
-            var tmax = Math.round(data.daily.temperature_2m_max[0]);
-            var tmin = Math.round(data.daily.temperature_2m_min[0]);
-            var code = data.current_weather.weathercode;
-
-            document.getElementById("w-temp").innerHTML = temp + "°";
-            document.getElementById("w-minmax").innerHTML = "Máx " + tmax + "° / Mín " + tmin + "°";
-            document.getElementById("w-desc").innerHTML = weatherCodeText(code);
-          } catch (e) {}
-        }
-      };
-      xhr.send();
-    }
-
-    function weatherCodeText(code) {
-      if (code === 0) return "Despejado";
-      if (code <= 3) return "Parcialmente nublado";
-      if (code <= 48) return "Niebla";
-      if (code <= 67) return "Lluvia";
-      if (code <= 77) return "Nieve";
-      if (code <= 82) return "Chubascos";
-      return "Tormenta";
-    }
-
-    // 3. Guardar notas automáticamente en el iPad
+    // 2. Guardar notas automáticamente en el iPad
     var notesEl = document.getElementById("notes");
     if (window.localStorage) {
       var saved = localStorage.getItem("cocina_notas");
@@ -247,13 +206,11 @@
       });
     }
 
-    // Inicializar
+    // Inicializar reloj
     updateClock();
     setInterval(updateClock, 10000);
-    fetchWeather();
-    setInterval(fetchWeather, 1800000); // Actualiza el tiempo cada 30 min
 
-    // Recarga completa cada 2 horas para refrescar el calendario
+    // Recarga completa cada 2 horas para refrescar el calendario y el tiempo
     setTimeout(function () {
       window.location.reload();
     }, 7200000);
